@@ -21,3 +21,12 @@ To run the React app locally with live reloading when you save changes:
 ## Usage within the NESO website.
 
 To compile the code and update the Drupal module library, use the [data-explorer build script](https://code.acquia.com/dxp01/eso-website/-/blob/main/scripts/data-explorer-build.sh?ref_type=heads) - you will need to update the `explorer_dir` and `module_dir` values to match where you have the repositories cloned.
+
+## Updating the sample data
+
+The `public/index.html` file can be used for testing changes to the data explorer.
+
+To update this file with the datapackage attribute from a data file:
+
+1. `nvm use 18`
+2. Run `node datapackage.js`, passing in the URL of the resource page, e.g. `node datapackage.js https://www.neso.energy/data-portal/negative-reserve-active-power-margin-nrapm-forecast/weekly_2-52_week_national_nrapm_forecast`
