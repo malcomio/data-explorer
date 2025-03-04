@@ -1,7 +1,7 @@
 const axios = require('axios');
 const cheerio = require('cheerio');
 const fs = require('fs');
-// const { ReadableStream } = require('web-streams-polyfill/ponyfill');
+
 // Get the URL from the command line arguments
 const url = process.argv[2];
 
@@ -19,7 +19,7 @@ axios.get(url)
     const title = $('h1.field--name-title');
     const dataExplorerElements = $('.data-explorer');
 
-    // Create a new HTML file and write the elements into it
+    // Create a new HTML page.
     let outputHtml = `
 <!DOCTYPE html>
 <html lang="en">
@@ -55,6 +55,7 @@ axios.get(url)
 
     outputHtml += `</body></html>`;
 
+    // Write the page to a file.
     fs.writeFileSync('public/index.html', outputHtml, 'utf8');
     console.log(`Elements with class "data-explorer" from ${url} have been copied to index.html`);
   })
