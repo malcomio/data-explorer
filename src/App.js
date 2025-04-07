@@ -127,7 +127,7 @@ export const App = props => {
         }}
         className="data-explorer-content"
         selectedTab={selectedTab}>
-        <div role="tablist">
+        <div role="tablist" className="tablist">
           {tabLinks}
         </div>
         {tabContents}
