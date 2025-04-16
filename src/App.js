@@ -20,6 +20,7 @@ export const App = props => {
       widgets: props.widgets
     }
     props.fetchDataAction(payload)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const activeWidget = props.widgets.find(widget => {
