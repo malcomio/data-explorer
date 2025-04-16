@@ -40,9 +40,10 @@ export default props => {
             if (view.resources && view.resources[0]) {
               return <Table resource={view.resources[0]}  data={view.resources[0].data || []} schema={view.resources[0].schema} />
             }
-          } else {
-            return <DataView key={Math.random()} datapackage={{views: [view]}} />
-          }
+          } 
+          
+          return <DataView key={Math.random()} datapackage={{views: [view]}} />
+          
         })
       }
     </div>
