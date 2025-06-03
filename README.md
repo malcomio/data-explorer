@@ -20,7 +20,11 @@ To run the React app locally with live reloading when you save changes:
 
 ## Usage within the NESO website.
 
-To compile the code and update the Drupal module library, use the [data-explorer build script](https://code.acquia.com/dxp01/eso-website/-/blob/main/scripts/data-explorer-build.sh?ref_type=heads) - you will need to update the `explorer_dir` and `module_dir` values to match where you have the repositories cloned.
+To compile the code and update the Drupal module library, use the [data-explorer build script](https://code.acquia.com/dxp01/eso-website/-/blob/main/scripts/data-explorer-build.sh?ref_type=heads):
+
+1. in your local copy of `eso-website`, update the `explorer_dir` and `module_dir` values to match where you have the repositories cloned.
+2. run `scripts/data-explorer-build.sh`
+3. commit the changes in `eso-website/docroot/modules/custom/dockan`
 
 ## Updating the sample data
 
