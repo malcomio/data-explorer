@@ -130,7 +130,7 @@ export const App = props => {
         selectedTab={selectedTab}>
         {props.widgets.length > 1 ? <div role="tablist" className="tablist">
           {tabLinks}
-        </div> : <></>}
+        </div> : null}
         {tabContents}
       </Tabs>
 
