@@ -55,7 +55,7 @@ export const App = props => {
   var illegalCharacters = /\W+/gi
   selectedTab = selectedTab.replace(illegalCharacters, "-")
 
-  const content = (widget,index) => {
+  const content = (widget, index) => {
     return <React.Fragment key={index}>{(['table', 'web', 'tabularmap'].includes(widget.datapackage.views[0].specType) || ['dataexplorer_map_view', 'dataexplorer_chart_view'].includes(widget.datapackage.views[0].view_type))
       ? <div className="container flex py-6">
         <div className="w-full py-3">
@@ -99,13 +99,16 @@ export const App = props => {
   });
 
   const tabContents = props.widgets.map((widget, index) => {
-    return props.widgets.length > 1 ? <TabContent
+    if (props.widgets.length === 1) {
+      return <>{content(widget)}</>;
+    }
+    return <TabContent
       for={(widget.name + distinguisher).replace(illegalCharacters, "-")}
       className={`mr-4 tabpanel-${widget.name.toLowerCase()}`}
       key={`tabContent-${index}`}
     >
-      { content(widget) }
-    </TabContent> : <>{content(widget)}</>
+      {content(widget)}
+    </TabContent>
   })
 
   return (
