@@ -42,7 +42,7 @@
   },
   "overrides": {
     "react-scripts":{
-      "webpack":"4.29.6"
+      "webpack":"^4.29.6"
     }
   },
   "scripts": {
