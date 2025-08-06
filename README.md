@@ -8,14 +8,14 @@ See also https://dxp01ode68.prod.acquia-sites.com/documentation/development/data
 
 To compile the code:
 
-1. `nvm use 16`
+1. `nvm use 22`
 2. `yarn build`
 
 ## Run locally
 
 To run the React app locally with live reloading when you save changes:
 
-1. `nvm use 16`
+1. `nvm use 22`
 2. `yarn start`
 
 ## Usage within the NESO website.
