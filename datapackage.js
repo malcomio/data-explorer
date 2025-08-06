@@ -10,54 +10,33 @@ if (!url) {
   process.exit(1);
 }
 
+const indexFile = 'public/index.html';
+
+// Read the existing index.html file
+let indexPage = fs.readFileSync(indexFile, 'utf8');
+const $index = cheerio.load(indexPage);
+
 // Fetch the URL
 axios.get(url)
   .then(response => {
-    // Get the relevant elements from the page.
+    // Load the fetched HTML
     const html = response.data;
     const $ = cheerio.load(html);
-    const title = $('h1.field--name-title');
+
+    const title = $('h1').html();
+    $index('h1').html(title);
+    // Extract the relevant elements
     const dataExplorerElements = $('.data-explorer');
 
-    // Create a new HTML page.
-    let outputHtml = `
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <link rel="shortcut icon" href="%PUBLIC_URL%/favicon.ico" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#000000" />
-  <!--
-    manifest.json provides metadata used when your web app is installed on a
-    user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-  -->
-  <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-  <!--
-    Notice the use of %PUBLIC_URL% in the tags above.
-    It will be replaced with the URL of the \`public\` folder during the build.
-    Only files inside the \`public\` folder can be referenced from the HTML.
-
-    Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-    work correctly both with client-side routing and a non-root public URL.
-    Learn how to configure a non-root public URL by running \`npm run build\`.
-  -->
-  <title>React App</title>
-</head>
-<body>`;
-
-    outputHtml += title;
-    
+    // Replace the contents of #data-explorer-content in the index page
+    $index('#data-explorer-content').html('');
     dataExplorerElements.each((index, element) => {
-      outputHtml += $.html(element);
+      $index('#data-explorer-content').append($.html(element));
     });
 
-
-    outputHtml += `</body></html>`;
-
-    // Write the page to a file.
-    fs.writeFileSync('public/index.html', outputHtml, 'utf8');
-    console.log(`Elements with class "data-explorer" from ${url} have been copied to index.html`);
+    // Write the modified HTML back to the file
+    fs.writeFileSync(indexFile, $index.html(), 'utf8');
+    console.log(`Updated #data-explorer-content in ${indexFile} with elements from ${url}`);
   })
   .catch(error => {
     console.error('Error fetching the URL:', error);
