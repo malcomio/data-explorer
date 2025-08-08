@@ -44,7 +44,7 @@
     "react-scripts": {
       "webpack": "^4.29.6"
     },
-    "request@2.88.2":{
+    "request":{
       "form-data":"^2.5.4"
     }
   },
