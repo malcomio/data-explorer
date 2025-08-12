@@ -42,7 +42,8 @@
   },
   "overrides": {
     "react-scripts": {
-      "webpack": "^4.29.6"
+      "webpack": "^4.29.6",
+      "terser-webpack-plugin":"^1.4.6"
     },
     "request":{
       "form-data":"^2.5.4"
