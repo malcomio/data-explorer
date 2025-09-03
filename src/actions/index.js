@@ -100,8 +100,3 @@ const fetchDataSuccess = res => ({
   type: 'FETCH_DATA_SUCCESS',
   payload: { ...res }
 })
-
-const fetchDataFailure = err => ({
-  type: 'FETCH_DATA_FAILURE',
-  payload: { err }
-})
